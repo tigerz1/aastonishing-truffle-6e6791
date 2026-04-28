@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOURNOI INTER CLASSE — Collège 2025-2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00c853;
+  --green-dark: #00963f;
+  --green-glow: #00ff6a33;
+  --gold: #ffd600;
+  --red: #ff1744;
+  --yellow-card: #ffc400;
+  --red-card: #f44336;
+  --bg: #0a0e0a;
+  --bg2: #0f1610;
+  --bg3: #141e14;
+  --surface: #1a231a;
+  --surface2: #1f2b1f;
+  --border: #2a3d2a;
+  --text: #e8f5e9;
+  --text-dim: #7da87d;
+  --text-muted: #4a664a;
+  --1ac: #2196f3;
+  --1ac-bg: #0d47a1;
+  --2ac: #ff9800;
+  --2ac-bg: #e65100;
+  --3ac: #9c27b0;
+  --3ac-bg: #4a148c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 50%, #001a0088 0%, transparent 60%),radial-gradient(ellipse at 80% 20%, #001a0066 0%, transparent 50%);pointer-events:none;z-index:0}
+
+/* HEADER */
+header{position:relative;z-index:10;background:linear-gradient(180deg,#000 0%,var(--bg2) 100%);border-bottom:1px solid var(--border);padding:0}
+.header-top{display:flex;align-items:center;justify-content:center;gap:20px;padding:24px 20px 12px;position:relative}
+.trophy-icon{font-size:48px;filter:drop-shadow(0 0 20px var(--gold))}
+.header-titles{text-align:center}
+.header-titles h1{font-family:'Oswald',sans-serif;font-size:clamp(18px,4vw,36px);font-weight:700;text-transform:uppercase;letter-spacing:3px;color:#fff;text-shadow:0 0 30px var(--green)}
+.header-titles p{font-family:'Cairo',sans-serif;font-size:clamp(13px,2.5vw,18px);color:var(--gold);letter-spacing:2px;font-weight:600}
+.header-titles span{display:block;font-size:12px;color:var(--text-dim);letter-spacing:4px;margin-top:4px}
+.badge{display:inline-block;background:var(--green-dark);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;margin-top:6px}
+
+/* NAV */
+nav{display:flex;overflow-x:auto;border-top:1px solid var(--border);background:var(--bg2);gap:0;scrollbar-width:none;position:sticky;top:0;z-index:100}
+nav::-webkit-scrollbar{display:none}
+.nav-btn{flex:0 0 auto;padding:14px 18px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;transition:all .25s;white-space:nowrap}
+.nav-btn:hover{color:var(--text);background:var(--surface)}
+.nav-btn.active{color:var(--green);border-bottom-color:var(--green);background:rgba(0,200,83,.06)}
+.nav-btn .nav-icon{margin-right:6px}
+
+/* MAIN */
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:24px 16px}
+.section{display:none}
+.section.active{display:block}
+.section-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:2px;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card-sm{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;letter-spacing:.5px;transition:all .2s}
+.btn-primary{background:var(--green-dark);color:#fff}
+.btn-primary:hover{background:var(--green);transform:translateY(-1px)}
+.btn-danger{background:#c62828;color:#fff}
+.btn-danger:hover{background:var(--red)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--green);color:var(--green)}
+.btn-gold{background:#b8860b;color:#fff}
+.btn-gold:hover{background:var(--gold);color:#000}
+.btn-sm{padding:6px 12px;font-size:13px}
+
+/* FORMS */
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;color:var(--text-dim);margin-bottom:6px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:15px;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green)}
+.form-group select option{background:var(--bg3)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:#000000cc;z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;padding:28px}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.modal-title{font-family:'Oswald',sans-serif;font-size:20px;color:var(--green);font-weight:600;letter-spacing:1px}
+.modal-close{background:none;border:none;color:var(--text-dim);font-size:24px;cursor:pointer;padding:4px 8px;border-radius:6px}
+.modal-close:hover{color:var(--red);background:rgba(255,23,68,.1)}
+
+/* LEVEL BADGES */
+.lvl-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px}
+.lvl-1ac{background:var(--1ac-bg);color:#90caf9}
+.lvl-2ac{background:var(--2ac-bg);color:#ffcc80}
+.lvl-3ac{background:var(--3ac-bg);color:#ce93d8}
+
+/* TABS INSIDE SECTIONS */
+.inner-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.inner-tab{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);cursor:pointer;font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;letter-spacing:.5px;transition:all .2s}
+.inner-tab.active{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+.inner-tab:hover{border-color:var(--green);color:var(--green)}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{background:var(--bg3);color:var(--text-dim);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 12px;text-align:left;border-bottom:2px solid var(--border)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle}
+.tbl tr:hover td{background:rgba(0,200,83,.04)}
+.tbl .rank{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--text-dim)}
+.tbl .rank.r1{color:var(--gold)}
+.tbl .rank.r2{color:#b0bec5}
+.tbl .rank.r3{color:#a0765a}
+.pts{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--green)}
+
+/* MATCH CARD */
+.match-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px;position:relative;overflow:hidden}
+.match-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--green)}
+.match-card.played::before{background:var(--green-dark)}
+.match-card.pending::before{background:var(--text-muted)}
+.match-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.match-meta{font-size:12px;color:var(--text-dim);display:flex;gap:12px;flex-wrap:wrap}
+.match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.team-side{display:flex;flex-direction:column;gap:4px}
+.team-side.right{align-items:flex-end;text-align:right}
+.team-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;color:var(--text)}
+.score-box{display:flex;align-items:center;justify-content:center;gap:8px}
+.score-num{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:#fff;min-width:28px;text-align:center}
+.score-sep{font-family:'Oswald',sans-serif;font-size:20px;color:var(--text-muted)}
+.score-pending{font-family:'Oswald',sans-serif;font-size:18px;color:var(--text-muted)}
+.match-officials{font-size:12px;color:var(--text-muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap}
+.match-events{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.event-tag{display:inline-flex;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px}
+.event-tag .card-y{color:var(--yellow-card)}
+.event-tag .card-r{color:var(--red-card)}
+.event-tag .goal{color:var(--green)}
+
+/* STATS CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat-num{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:var(--green)}
+.stat-label{font-size:12px;color:var(--text-dim);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-top:4px}
+
+/* SCORERS */
+.scorer-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.scorer-rank{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--text-muted);min-width:28px}
+.scorer-name{flex:1;font-size:15px;font-weight:600}
+.scorer-class{font-size:12px;color:var(--text-dim)}
+.scorer-goals{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:4px}
+
+/* BRACKET */
+.bracket-round{margin-bottom:24px}
+.bracket-round-title{font-family:'Oswald',sans-serif;font-size:14px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.bracket-match{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.bracket-team{display:flex;align-items:center;padding:10px 14px;gap:10px;border-bottom:1px solid var(--border)}
+.bracket-team:last-child{border-bottom:none}
+.bracket-team.winner{background:rgba(0,200,83,.08)}
+.bracket-team-name{flex:1;font-weight:600;font-size:14px}
+.bracket-score{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;min-width:24px;text-align:right}
+
+/* GROUPS */
+.groups-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+
+/* PLAYER LIST */
+.player-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.player-num{background:var(--bg3);border:1px solid var(--border);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;color:var(--text-dim);flex-shrink:0}
+.player-info{flex:1}
+.player-name-txt{font-size:15px;font-weight:600}
+.player-pos{font-size:11px;color:var(--text-dim)}
+.player-actions{display:flex;gap:6px}
+
+/* ALERT */
+.alert{background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.3);border-radius:8px;padding:12px 16px;color:var(--green);font-size:14px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.alert-warning{background:rgba(255,214,0,.1);border-color:rgba(255,214,0,.3);color:var(--gold)}
+.alert-danger{background:rgba(255,23,68,.1);border-color:rgba(255,23,68,.3);color:var(--red)}
+
+/* HOME HERO */
+.hero{text-align:center;padding:40px 20px 30px;background:linear-gradient(135deg,rgba(0,200,83,.06) 0%,transparent 60%);border-radius:16px;border:1px solid var(--border);margin-bottom:24px;position:relative;overflow:hidden}
+.hero::before{content:'⚽';position:absolute;font-size:200px;opacity:.04;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-title{font-family:'Oswald',sans-serif;font-size:clamp(22px,5vw,42px);font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:3px;line-height:1.1}
+.hero-sub{font-family:'Cairo',sans-serif;font-size:clamp(14px,2.5vw,20px);color:var(--gold);font-weight:600;margin:10px 0}
+.hero-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* SEARCH */
+.search-box{position:relative;margin-bottom:16px}
+.search-box input{padding-left:40px}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+
+/* SECTION SPLIT */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.split{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.grid-3{grid-template-columns:1fr}}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.empty-state .empty-icon{font-size:48px;margin-bottom:12px}
+.empty-state p{font-size:15px}
+
+/* ANIMATE */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.section.active{animation:fadeIn .3s ease}
+
+/* CONFIRM */
+.confirm-overlay{display:none;position:fixed;inset:0;background:#000a;z-index:2000;align-items:center;justify-content:center;padding:16px}
+.confirm-overlay.open{display:flex}
+.confirm-box{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px;max-width:380px;width:100%;text-align:center}
+.confirm-box h3{font-family:'Oswald',sans-serif;font-size:20px;color:var(--text);margin-bottom:10px}
+.confirm-box p{color:var(--text-dim);font-size:14px;margin-bottom:22px}
+.confirm-actions{display:flex;gap:10px;justify-content:center}
+
+/* PHASE SEPARATOR */
+.phase-sep{background:linear-gradient(90deg,transparent,var(--green-dark),transparent);height:2px;margin:20px 0;border-radius:2px}
+.phase-label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);text-align:center;margin:-8px 0 16px;position:relative}
+.phase-label span{background:var(--bg);padding:0 12px}
+
+/* SCORE INPUTS */
+.score-inputs{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0}
+.score-inputs input{width:60px;text-align:center;font-family:'Oswald',sans-serif;font-size:24px;font-weight:700}
+.score-inputs span{font-family:'Oswald',sans-serif;font-size:20px;color:var(--text-muted)}
+
+/* EVENTS BUILDER */
+.events-builder{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}
+.event-line{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.event-line select,.event-line input{flex:1;min-width:80px}
+.event-line .btn-sm{flex-shrink:0}
+
+/* SCROLLABLE LIST */
+.scroll-list{max-height:220px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;padding-right:4px}
+
+/* PILLS */
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700}
+.pill-green{background:rgba(0,200,83,.15);color:var(--green)}
+.pill-grey{background:rgba(255,255,255,.07);color:var(--text-muted)}
+
+/* LOADING */
+.spinner{width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="trophy-icon">🏆</div>
+    <div class="header-titles">
+      <h1>TOURNOI INTER CLASSE</h1>
+      <p>Collège — Saison 2025-2026</p>
+      <span>⚽ Compétition Officielle ⚽</span>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+        <span class="lvl-badge lvl-1ac">1AC</span>
+        <span class="lvl-badge lvl-2ac">2AC</span>
+        <span class="lvl-badge lvl-3ac">3AC</span>
+      </div>
+    </div>
+    <div class="trophy-icon">🏆</div>
+  </div>
+  <nav id="mainNav">
+    <button class="nav-btn active" onclick="showSection('home')"><span class="nav-icon">🏠</span>Accueil</button>
+    <button class="nav-btn" onclick="showSection('players')"><span class="nav-icon">👥</span>Joueurs</button>
+    <button class="nav-btn" onclick="showSection('matches')"><span class="nav-icon">⚽</span>Matchs</button>
+    <button class="nav-btn" onclick="showSection('standings')"><span class="nav-icon">📊</span>Classement</button>
+    <button class="nav-btn" onclick="showSection('scorers')"><span class="nav-icon">🥇</span>Buteurs</button>
+    <button class="nav-btn" onclick="showSection('bracket')"><span class="nav-icon">🏅</span>Élim.</button>
+    <button class="nav-btn" onclick="showSection('discipline')"><span class="nav-icon">🟨</span>Discipline</button>
+    <button class="nav-btn" onclick="showSection('admin')"><span class="nav-icon">⚙️</span>Admin</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="section active" id="section-home">
+  <div class="hero">
+    <div class="hero-title">Tournoi Inter Classe<br>2025–2026</div>
+    <div class="hero-sub">🏫 Collège — Compétition Officielle</div>
+    <div class="hero-badges">
+      <span class="lvl-badge lvl-1ac" style="font-size:13px;padding:5px 14px">1AC — Phase Éliminatoire</span>
+      <span class="lvl-badge lvl-2ac" style="font-size:13px;padding:5px 14px">2AC — Phase Éliminatoire</span>
+      <span class="lvl-badge lvl-3ac" style="font-size:13px;padding:5px 14px">3AC — Phase de Groupes</span>
+    </div>
+  </div>
+  <div class="stats-grid" id="homeStats"></div>
+  <div class="split">
+    <div>
+      <div class="section-title" style="font-size:16px">⚽ Prochains Matchs</div>
+      <div id="homeNextMatches"></div>
+    </div>
+    <div>
+      <div class="section-title" style="font-size:16px">🥇 Top Buteurs</div>
+      <div id="homeTopScorers"></div>
+    </div>
+  </div>
+  <div style="margin-top:20px">
+    <div class="section-title" style="font-size:16px">🕒 Derniers Résultats</div>
+    <div id="homeRecentMatches"></div>
+  </div>
+</div>
+
+<!-- PLAYERS -->
+<div class="section" id="section-players">
+  <div class="section-title">👥 Gestion des Joueurs</div>
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="showPlayerTab('1AC')">1AC <span id="cnt1ac">(0)</span></button>
+    <button class="inner-tab" onclick="showPlayerTab('2AC')">2AC <span id="cnt2ac">(0)</span></button>
+    <button class="inner-tab" onclick="showPlayerTab('3AC')">3AC <span id="cnt3ac">(0)</span></button>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div style="font-family:'Oswald',sans-serif;font-size:16px;color:var(--green);margin-bottom:14px">Ajouter un joueur</div>
+    <div class="grid-3">
+      <div class="form-group"><label>Niveau</label>
+        <select id="addPlayerLevel">
+          <option value="1AC">1AC</option>
+          <option value="2AC">2AC</option>
+          <option value="3AC">3AC</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Classe</label>
+        <input type="text" id="addPlayerClass" placeholder="ex: 1AC-A">
+      </div>
+      <div class="form-group"><label>Nom complet</label>
+        <input type="text" id="addPlayerName" placeholder="Prénom Nom">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>Numéro (optionnel)</label>
+        <input type="number" id="addPlayerNum" placeholder="10" min="1" max="99">
+      </div>
+      <div class="form-group"><label>Poste</label>
+        <select id="addPlayerPos">
+          <option value="">— Poste —</option>
+          <option value="GB">Gardien de But</option>
+          <option value="DEF">Défenseur</option>
+          <option value="MIL">Milieu</option>
+          <option value="ATT">Attaquant</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addPlayer()">➕ Ajouter le Joueur</button>
+  </div>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="playerSearch" placeholder="Rechercher un joueur..." oninput="renderPlayers()" style="padding-left:38px">
+  </div>
+  <div id="playersList"></div>
+</div>
+
+<!-- MATCHES -->
+<div class="section" id="section-matches">
+  <div class="section-title">⚽ Matchs</div>
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="showMatchTab('all')">Tous</button>
+    <button class="inner-tab" onclick="showMatchTab('1AC')">1AC</button>
+    <button class="inner-tab" onclick="showMatchTab('2AC')">2AC</button>
+    <button class="inner-tab" onclick="showMatchTab('3AC')">3AC</button>
+    <button class="inner-tab" onclick="showMatchTab('pending')">À Jouer</button>
+    <button class="inner-tab" onclick="showMatchTab('played')">Joués</button>
+  </div>
+  <button class="btn btn-primary" onclick="openAddMatchModal()" style="margin-bottom:16px">➕ Ajouter un Match</button>
+  <div id="matchesList"></div>
+</div>
+
+<!-- STANDINGS -->
+<div class="section" id="section-standings">
+  <div class="section-title">📊 Classement — Phase de Groupes (3AC)</div>
+  <div class="alert alert-warning">⚽ Le classement est calculé automatiquement : Victoire = 3pts · Nul = 1pt · Défaite = 0pt</div>
+  <div id="groupsStandings"></div>
+</div>
+
+<!-- SCORERS -->
+<div class="section" id="section-scorers">
+  <div class="section-title">🥇 Meilleurs Buteurs</div>
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="showScorerTab('all')">Tous</button>
+    <button class="inner-tab" onclick="showScorerTab('1AC')">1AC</button>
+    <button class="inner-tab" onclick="showScorerTab('2AC')">2AC</button>
+    <button class="inner-tab" onclick="showScorerTab('3AC')">3AC</button>
+  </div>
+  <div id="scorersList"></div>
+</div>
+
+<!-- BRACKET -->
+<div class="section" id="section-bracket">
+  <div class="section-title">🏅 Phase Éliminatoire</div>
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="showBracketTab('1AC')">1AC</button>
+    <button class="inner-tab" onclick="showBracketTab('2AC')">2AC</button>
+    <button class="inner-tab" onclick="showBracketTab('3AC')">3AC</button>
+  </div>
+  <div id="bracketView"></div>
+</div>
+
+<!-- DISCIPLINE -->
+<div class="section" id="section-discipline">
+  <div class="section-title">🟨 Tableau de Discipline</div>
+  <div class="stats-grid" id="discStats"></div>
+  <div class="split">
+    <div>
+      <div class="section-title" style="font-size:16px">🟨 Cartons Jaunes</div>
+      <div id="yellowCardsList"></div>
+    </div>
+    <div>
+      <div class="section-title" style="font-size:16px">🟥 Cartons Rouges</div>
+      <div id="redCardsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="section" id="section-admin">
+  <div class="section-title">⚙️ Administration</div>
+  <div class="alert">🔐 Zone réservée à l'organisateur du tournoi</div>
+  <div class="grid-2">
+    <div class="card">
+      <div style="font-family:'Oswald',sans-serif;font-size:16px;color:var(--gold);margin-bottom:12px">📦 Données</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-secondary" onclick="exportData()">⬇️ Exporter les données (JSON)</button>
+        <label class="btn btn-secondary" style="cursor:pointer">⬆️ Importer les données <input type="file" accept=".json" id="importInput" onchange="importData(event)" style="display:none"></label>
+        <button class="btn btn-danger btn-sm" onclick="confirmReset()">🗑️ Réinitialiser toutes les données</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Oswald',sans-serif;font-size:16px;color:var(--1ac);margin-bottom:12px">📋 Info Tournoi</div>
+      <div class="form-group"><label>Nom du Tournoi</label><input type="text" id="cfg_title" value="Tournoi Inter Classe 2025-2026"></div>
+      <div class="form-group"><label>Établissement</label><input type="text" id="cfg_school" placeholder="Nom du Collège"></div>
+      <div class="form-group"><label>Année</label><input type="text" id="cfg_year" value="2025-2026"></div>
+      <button class="btn btn-primary btn-sm" onclick="saveConfig()">💾 Sauvegarder</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div style="font-family:'Oswald',sans-serif;font-size:16px;color:var(--3ac);margin-bottom:12px">🗂️ Gérer les Groupes (3AC)</div>
+    <div id="groupsManager"></div>
+    <button class="btn btn-primary btn-sm" onclick="openAddGroupModal()">➕ Ajouter un Groupe</button>
+  </div>
+</div>
+
+</main>
+
+<!-- MODAL: ADD MATCH -->
+<div class="modal-overlay" id="addMatchModal">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-title">➕ Nouveau Match</div>
+    <button class="modal-close" onclick="closeModal('addMatchModal')">✕</button>
+  </div>
+  <div class="grid-2">
+    <div class="form-group"><label>Niveau</label>
+      <select id="mLevel" onchange="updateMatchLevel()">
+        <option value="1AC">1AC — Éliminatoire</option>
+        <option value="2AC">2AC — Éliminatoire</option>
+        <option value="3AC">3AC — Phase de Groupes</option>
+      </select>
+    </div>
+    <div class="form-group" id="mGroupRow" style="display:none"><label>Groupe (3AC)</label>
+      <select id="mGroup"></select>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="form-group"><label>Phase</label>
+      <select id="mPhase">
+        <option value="Phase de Groupes">Phase de Groupes</option>
+        <option value="1/4 de Finale">1/4 de Finale</option>
+        <option value="Demi-Finale">Demi-Finale</option>
+        <option value="Finale">Finale</option>
+        <option value="Match pour 3ème Place">Match pour 3ème Place</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Date & Heure</label>
+      <input type="datetime-local" id="mDate">
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="form-group"><label>Équipe A (Classe)</label>
+      <select id="mTeamA" onchange="updateTeamPlayers('A')"><option value="">— Choisir —</option></select>
+    </div>
+    <div class="form-group"><label>Équipe B (Classe)</label>
+      <select id="mTeamB" onchange="updateTeamPlayers('B')"><option value="">— Choisir —</option></select>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="form-group"><label>Arbitre Principal</label>
+      <input type="text" id="mReferee" placeholder="Nom de l'arbitre">
+    </div>
+    <div class="form-group"><label>Arbitre Assistant 1</label>
+      <input type="text" id="mAssist1" placeholder="Arbitre assistant 1">
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="form-group"><label>Arbitre Assistant 2</label>
+      <input type="text" id="mAssist2" placeholder="Arbitre assistant 2">
+    </div>
+    <div class="form-group"><label>Terrain</label>
+      <input type="text" id="mField" placeholder="ex: Terrain A">
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="form-group"><label>Chronométreur</label>
+      <input type="text" id="mTimer" placeholder="Nom du chronométreur">
+    </div>
+    <div class="form-group"><label>Marqueur / Secrétaire</label>
+      <input type="text" id="mSecretary" placeholder="Nom du marqueur">
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">
+    <button class="btn btn-secondary" onclick="closeModal('addMatchModal')">Annuler</button>
+    <button class="btn btn-primary" onclick="addMatch()">✅ Créer le Match</button>
+  </div>
+</div>
+</div>
+
+<!-- MODAL: EDIT MATCH RESULT -->
+<div class="modal-overlay" id="editMatchModal">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-title">📝 Saisir le Résultat</div>
+    <button class="modal-close" onclick="closeModal('editMatchModal')">✕</button>
+  </div>
+  <div id="editMatchContent"></div>
+  <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:16px">
+    <button class="btn btn-secondary" onclick="closeModal('editMatchModal')">Annuler</button>
+    <button class="btn btn-primary" onclick="saveMatchResult()">💾 Sauvegarder</button>
+  </div>
+</div>
+</div>
+
+<!-- MODAL: ADD GROUP -->
+<div class="modal-overlay" id="addGroupModal">
+<div class="modal" style="max-width:400px">
+  <div class="modal-header">
+    <div class="modal-title">➕ Nouveau Groupe 3AC</div>
+    <button class="modal-close" onclick="closeModal('addGroupModal')">✕</button>
+  </div>
+  <div class="form-group"><label>Nom du Groupe</label>
+    <input type="text" id="newGroupName" placeholder="ex: Groupe A">
+  </div>
+  <div style="display:flex;gap:10px;justify-content:flex-end">
+    <button class="btn btn-secondary" onclick="closeModal('addGroupModal')">Annuler</button>
+    <button class="btn btn-primary" onclick="addGroup()">✅ Créer</button>
+  </div>
+</div>
+</div>
+
+<!-- CONFIRM -->
+<div class="confirm-overlay" id="confirmOverlay">
+<div class="confirm-box">
+  <h3 id="confirmTitle">Confirmer</h3>
+  <p id="confirmMsg">Êtes-vous sûr ?</p>
+  <div class="confirm-actions">
+    <button class="btn btn-secondary" onclick="closeConfirm()">Annuler</button>
+    <button class="btn btn-danger" id="confirmOkBtn" onclick="">✅ Confirmer</button>
+  </div>
+</div>
+</div>
+
+<script>
+// ===================== STATE =====================
+let state = {
+  players: [],   // {id, name, level, cls, num, pos}
+  matches: [],   // {id, level, phase, group, teamA, teamB, date, field, referee, assist1, assist2, timer, secretary, played, scoreA, scoreB, events:[{type,player,playerId,minute,team}]}
+  groups: [],    // {id, name} — for 3AC
+  config: {title:'Tournoi Inter Classe 2025-2026', school:'', year:'2025-2026'}
+};
+
+let currentMatchEdit = null;
+let activePlayerTab = '1AC';
+let activeMatchTab = 'all';
+let activeScorerTab = 'all';
+let activeBracketTab = '1AC';
+let confirmCallback = null;
+
+// ===================== STORAGE =====================
+function save(){localStorage.setItem('tournoi2026', JSON.stringify(state))}
+function load(){
+  const d = localStorage.getItem('tournoi2026');
+  if(d) state = JSON.parse(d);
+}
+load();
+
+// ===================== NAVIGATION =====================
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach(b=>{if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active')});
+  renderSection(id);
+}
+function renderSection(id){
+  if(id==='home') renderHome();
+  else if(id==='players') renderPlayers();
+  else if(id==='matches') renderMatches();
+  else if(id==='standings') renderStandings();
+  else if(id==='scorers') renderScorers();
+  else if(id==='bracket') renderBracket();
+  else if(id==='discipline') renderDiscipline();
+  else if(id==='admin') renderAdmin();
+}
+
+// ===================== HOME =====================
+function renderHome(){
+  const allMatchesCnt = state.matches.length;
+  const played = state.matches.filter(m=>m.played).length;
+  const pending = allMatchesCnt - played;
+  const goals = state.matches.filter(m=>m.played).reduce((a,m)=>a+(m.scoreA||0)+(m.scoreB||0),0);
+  document.getElementById('homeStats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${state.players.length}</div><div class="stat-label">Joueurs</div></div>
+    <div class="stat-card"><div class="stat-num">${allMatchesCnt}</div><div class="stat-label">Matchs</div></div>
+    <div class="stat-card"><div class="stat-num">${played}</div><div class="stat-label">Joués</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--text-muted)">${pending}</div><div class="stat-label">À Jouer</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--gold)">${goals}</div><div class="stat-label">Buts</div></div>
+    <div class="stat-card"><div class="stat-num">${state.groups.length}</div><div class="stat-label">Groupes</div></div>
+  `;
+  const upcoming = state.matches.filter(m=>!m.played).slice(0,5);
+  document.getElementById('homeNextMatches').innerHTML = upcoming.length ? upcoming.map(m=>miniMatchCard(m)).join('') : emptyState('📅','Aucun match planifié');
+  const topScorers = getTopScorers('all').slice(0,5);
+  document.getElementById('homeTopScorers').innerHTML = topScorers.length ? topScorers.map((s,i)=>`
+    <div class="scorer-row">
+      <div class="scorer-rank">${i+1}</div>
+      <div class="scorer-info" style="flex:1">
+        <div class="scorer-name">${s.name}</div>
+        <div class="scorer-class">${s.cls} — <span class="lvl-badge lvl-${s.level.toLowerCase()}">${s.level}</span></div>
+      </div>
+      <div class="scorer-goals">⚽ ${s.goals}</div>
+    </div>`).join('') : emptyState('⚽','Aucun but enregistré');
+  const recent = state.matches.filter(m=>m.played).slice(-4).reverse();
+  document.getElementById('homeRecentMatches').innerHTML = recent.length ? recent.map(m=>miniMatchCard(m,true)).join('') : emptyState('🏁','Aucun résultat');
+}
+function miniMatchCard(m, showScore=false){
+  return `<div class="card-sm" style="margin-bottom:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <div>
+        <span class="lvl-badge lvl-${m.level.toLowerCase()}">${m.level}</span>
+        <span style="font-size:12px;color:var(--text-muted);margin-left:6px">${m.phase||''}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted)">${m.date?fmtDate(m.date):''}</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px">
+      <span style="font-family:'Oswald',sans-serif;font-size:15px;font-weight:600">${m.teamA||'?'}</span>
+      <span style="font-family:'Oswald',sans-serif;font-size:18px;color:var(--text-muted)">${showScore&&m.played?(m.scoreA+' — '+m.scoreB):'vs'}</span>
+      <span style="font-family:'Oswald',sans-serif;font-size:15px;font-weight:600">${m.teamB||'?'}</span>
+    </div>
+  </div>`;
+}
+function emptyState(icon,msg){return `<div class="empty-state"><div class="empty-icon">${icon}</div><p>${msg}</p></div>`}
+function fmtDate(s){try{const d=new Date(s);return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})+(s.includes('T')?' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'');}catch{return s}}
+
+// ===================== PLAYERS =====================
+function addPlayer(){
+  const name = document.getElementById('addPlayerName').value.trim();
+  const cls = document.getElementById('addPlayerClass').value.trim();
+  const level = document.getElementById('addPlayerLevel').value;
+  if(!name||!cls){alert('Veuillez remplir le nom et la classe');return}
+  const num = parseInt(document.getElementById('addPlayerNum').value)||null;
+  const pos = document.getElementById('addPlayerPos').value;
+  state.players.push({id:uid(), name, cls, level, num, pos});
+  save(); renderPlayers(); renderPlayerCounts();
+  document.getElementById('addPlayerName').value='';
+  document.getElementById('addPlayerNum').value='';
+}
+function deletePlayer(id){
+  showConfirm('Supprimer le joueur','Cette action est irréversible.',()=>{
+    state.players = state.players.filter(p=>p.id!==id);
+    save(); renderPlayers(); renderPlayerCounts();
+  });
+}
+function showPlayerTab(tab){
+  activePlayerTab=tab;
+  document.querySelectorAll('#section-players .inner-tab').forEach((b,i)=>{b.classList.toggle('active',['1AC','2AC','3AC'][i]===tab)});
+  renderPlayers();
+}
+function renderPlayerCounts(){
+  ['1AC','2AC','3AC'].forEach(l=>{
+    const cnt = state.players.filter(p=>p.level===l).length;
+    const el = document.getElementById('cnt'+l.toLowerCase().replace('ac','ac'));
+    if(el) el.textContent=`(${cnt})`;
+  });
+  document.getElementById('cnt1ac').textContent=`(${state.players.filter(p=>p.level==='1AC').length})`;
+  document.getElementById('cnt2ac').textContent=`(${state.players.filter(p=>p.level==='2AC').length})`;
+  document.getElementById('cnt3ac').textContent=`(${state.players.filter(p=>p.level==='3AC').length})`;
+}
+function renderPlayers(){
+  renderPlayerCounts();
+  const search = (document.getElementById('playerSearch')||{value:''}).value.toLowerCase();
+  let players = state.players.filter(p=>p.level===activePlayerTab);
+  if(search) players = players.filter(p=>p.name.toLowerCase().includes(search)||p.cls.toLowerCase().includes(search));
+  const grouped = {};
+  players.forEach(p=>{if(!grouped[p.cls])grouped[p.cls]=[];grouped[p.cls].push(p)});
+  const cls_sorted = Object.keys(grouped).sort();
+  const container = document.getElementById('playersList');
+  if(!players.length){container.innerHTML=emptyState('👤','Aucun joueur enregistré');return}
+  container.innerHTML = cls_sorted.map(cls=>`
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-family:'Oswald',sans-serif;font-size:16px;color:var(--${activePlayerTab.toLowerCase()})">${cls}</div>
+        <span class="pill pill-green">${grouped[cls].length} joueurs</span>
+      </div>
+      ${grouped[cls].sort((a,b)=>(a.num||99)-(b.num||99)).map(p=>`
+        <div class="player-item">
+          <div class="player-num">${p.num||'—'}</div>
+          <div class="player-info">
+            <div class="player-name-txt">${p.name}</div>
+            <div class="player-pos">${p.pos||'Non défini'}</div>
+          </div>
+          <div class="player-actions">
+            <button class="btn btn-danger btn-sm" onclick="deletePlayer('${p.id}')">🗑️</button>
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ===================== MATCHES =====================
+function showMatchTab(tab){
+  activeMatchTab=tab;
+  document.querySelectorAll('#section-matches .inner-tab').forEach(b=>{
+    b.classList.toggle('active',b.getAttribute('onclick').includes("'"+tab+"'"));
+  });
+  renderMatches();
+}
+function renderMatches(){
+  let matches = [...state.matches];
+  if(activeMatchTab!=='all'&&activeMatchTab!=='pending'&&activeMatchTab!=='played')
+    matches=matches.filter(m=>m.level===activeMatchTab);
+  if(activeMatchTab==='pending') matches=matches.filter(m=>!m.played);
+  if(activeMatchTab==='played') matches=matches.filter(m=>m.played);
+  matches.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  const container = document.getElementById('matchesList');
+  if(!matches.length){container.innerHTML=emptyState('⚽','Aucun match');return}
+  container.innerHTML = matches.map(m=>matchCard(m)).join('');
+}
+function matchCard(m){
+  const events = (m.events||[]);
+  const goals = events.filter(e=>e.type==='goal');
+  const yellows = events.filter(e=>e.type==='yellow');
+  const reds = events.filter(e=>e.type==='red');
+  return `<div class="match-card ${m.played?'played':'pending'}">
+    <div class="match-header">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="lvl-badge lvl-${m.level.toLowerCase()}">${m.level}</span>
+        <span style="font-size:12px;color:var(--text-dim);background:var(--bg3);padding:2px 8px;border-radius:6px">${m.phase||''}</span>
+        ${m.group?`<span style="font-size:12px;color:var(--3ac);background:rgba(156,39,176,.15);padding:2px 8px;border-radius:6px">${m.group}</span>`:''}
+        ${m.played?`<span class="pill pill-green">✓ Joué</span>`:`<span class="pill pill-grey">⏳ À jouer</span>`}
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${m.date?`<span style="font-size:12px;color:var(--text-muted)">${fmtDate(m.date)}</span>`:''}
+        <button class="btn btn-secondary btn-sm" onclick="openEditMatch('${m.id}')">✏️ Modifier</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteMatch('${m.id}')">🗑️</button>
+      </div>
+    </div>
+    <div class="match-teams">
+      <div class="team-side">
+        <div class="team-name">${m.teamA||'—'}</div>
+        ${goals.filter(g=>g.team==='A').map(g=>`<div style="font-size:12px;color:var(--green)">⚽ ${g.player}${g.minute?' '+g.minute+"'":''}</div>`).join('')}
+      </div>
+      <div class="score-box">
+        ${m.played?`<span class="score-num">${m.scoreA}</span><span class="score-sep">—</span><span class="score-num">${m.scoreB}</span>`:
+        `<span class="score-pending">vs</span>`}
+      </div>
+      <div class="team-side right">
+        <div class="team-name">${m.teamB||'—'}</div>
+        ${goals.filter(g=>g.team==='B').map(g=>`<div style="font-size:12px;color:var(--green)">${g.player}${g.minute?' '+g.minute+"'":''}  ⚽</div>`).join('')}
+      </div>
+    </div>
+    ${yellows.length||reds.length?`<div class="match-events">
+      ${yellows.map(e=>`<span class="event-tag"><span class="card-y">🟨</span>${e.player}</span>`).join('')}
+      ${reds.map(e=>`<span class="event-tag"><span class="card-r">🟥</span>${e.player}</span>`).join('')}
+    </div>`:''}
+    <div class="match-officials">
+      ${m.referee?`<span>🧑‍⚖️ ${m.referee}</span>`:''}
+      ${m.assist1?`<span>👤 ${m.assist1}</span>`:''}
+      ${m.assist2?`<span>👤 ${m.assist2}</span>`:''}
+      ${m.field?`<span>📍 ${m.field}</span>`:''}
+      ${m.timer?`<span>⏱️ ${m.timer}</span>`:''}
+      ${m.secretary?`<span>📋 ${m.secretary}</span>`:''}
+    </div>
+  </div>`;
+}
+function deleteMatch(id){
+  showConfirm('Supprimer le match','Cette action est irréversible.',()=>{
+    state.matches=state.matches.filter(m=>m.id!==id);
+    save(); renderMatches();
+  });
+}
+
+// ===================== ADD MATCH MODAL =====================
+function openAddMatchModal(){
+  updateMatchLevel();
+  populateTeamSelects();
+  openModal('addMatchModal');
+}
+function updateMatchLevel(){
+  const lv = document.getElementById('mLevel').value;
+  const gr = document.getElementById('mGroupRow');
+  gr.style.display = lv==='3AC'?'block':'none';
+  if(lv==='3AC'){
+    const sel = document.getElementById('mGroup');
+    sel.innerHTML = state.groups.length?state.groups.map(g=>`<option value="${g.name}">${g.name}</option>`).join('')
+      :'<option value="">Aucun groupe</option>';
+  }
+  const phaseEl = document.getElementById('mPhase');
+  if(lv==='3AC'){
+    phaseEl.innerHTML='<option value="Phase de Groupes">Phase de Groupes</option><option value="1/4 de Finale">1/4 de Finale</option><option value="Demi-Finale">Demi-Finale</option><option value="Finale">Finale</option><option value="Match pour 3ème Place">Match pour 3ème Place</option>';
+  } else {
+    phaseEl.innerHTML='<option value="1/4 de Finale">1/4 de Finale</option><option value="Demi-Finale">Demi-Finale</option><option value="Finale">Finale</option><option value="Match pour 3ème Place">Match pour 3ème Place</option>';
+  }
+  populateTeamSelects();
+}
+function populateTeamSelects(){
+  const lv = document.getElementById('mLevel').value;
+  const classes = [...new Set(state.players.filter(p=>p.level===lv).map(p=>p.cls))].sort();
+  ['mTeamA','mTeamB'].forEach(id=>{
+    const sel = document.getElementById(id);
+    sel.innerHTML='<option value="">— Choisir —</option>'+classes.map(c=>`<option value="${c}">${c}</option>`).join('');
+  });
+}
+function updateTeamPlayers(side){}
+function addMatch(){
+  const level=document.getElementById('mLevel').value;
+  const teamA=document.getElementById('mTeamA').value;
+  const teamB=document.getElementById('mTeamB').value;
+  if(!teamA||!teamB){alert('Veuillez choisir les deux équipes');return}
+  if(teamA===teamB){alert('Les deux équipes doivent être différentes');return}
+  const match = {
+    id:uid(), level, teamA, teamB,
+    phase:document.getElementById('mPhase').value,
+    group:level==='3AC'?document.getElementById('mGroup').value:'',
+    date:document.getElementById('mDate').value,
+    field:document.getElementById('mField').value,
+    referee:document.getElementById('mReferee').value,
+    assist1:document.getElementById('mAssist1').value,
+    assist2:document.getElementById('mAssist2').value,
+    timer:document.getElementById('mTimer').value,
+    secretary:document.getElementById('mSecretary').value,
+    played:false, scoreA:0, scoreB:0, events:[]
+  };
+  state.matches.push(match);
+  save(); closeModal('addMatchModal'); renderMatches();
+  ['mTeamA','mTeamB','mDate','mField','mReferee','mAssist1','mAssist2','mTimer','mSecretary'].forEach(id=>{document.getElementById(id).value=''});
+}
+
+// ===================== EDIT MATCH =====================
+function openEditMatch(id){
+  currentMatchEdit = id;
+  const m = state.matches.find(x=>x.id===id);
+  const level = m.level;
+  const classesA = state.players.filter(p=>p.cls===m.teamA&&p.level===level);
+  const classesB = state.players.filter(p=>p.cls===m.teamB&&p.level===level);
+  const eventsHtml = (m.events||[]).map((e,i)=>`
+    <div class="event-line" id="ev-${i}">
+      <select onchange="updateEvent(${i},'type',this.value)" style="max-width:130px">
+        <option value="goal" ${e.type==='goal'?'selected':''}>⚽ But</option>
+        <option value="yellow" ${e.type==='yellow'?'selected':''}>🟨 Jaune</option>
+        <option value="red" ${e.type==='red'?'selected':''}>🟥 Rouge</option>
+      </select>
+      <select onchange="updateEvent(${i},'playerId',this.value);updateEventPlayerName(${i},this.value)" style="flex:2;min-width:140px">
+        <option value="">— Joueur —</option>
+        ${[...classesA,...classesB].map(p=>`<option value="${p.id}" ${e.playerId===p.id?'selected':''}>${p.name} (${p.cls})</option>`).join('')}
+        <option value="__manual__" ${e.playerId==='__manual__'?'selected':''}>✏️ Saisie manuelle</option>
+      </select>
+      <input type="text" value="${e.player||''}" placeholder="Nom" style="flex:1;min-width:90px" oninput="updateEvent(${i},'player',this.value)" id="ev-name-${i}">
+      <select onchange="updateEvent(${i},'team',this.value)">
+        <option value="A" ${e.team==='A'?'selected':''}>${m.teamA}</option>
+        <option value="B" ${e.team==='B'?'selected':''}>${m.teamB}</option>
+      </select>
+      <input type="number" value="${e.minute||''}" placeholder="Min" style="width:60px;min-width:60px" oninput="updateEvent(${i},'minute',this.value)">
+      <button class="btn btn-danger btn-sm" onclick="removeEvent(${i})">✕</button>
+    </div>`).join('');
+  document.getElementById('editMatchContent').innerHTML = `
+    <div style="text-align:center;margin-bottom:14px">
+      <div style="font-family:'Oswald',sans-serif;font-size:18px">${m.teamA} <span style="color:var(--text-muted)">vs</span> ${m.teamB}</div>
+      <div style="font-size:13px;color:var(--text-dim)">${m.phase||''} — ${m.level}</div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>Arbitre Principal</label><input type="text" id="er_referee" value="${m.referee||''}"></div>
+      <div class="form-group"><label>Arbitre Ass. 1</label><input type="text" id="er_assist1" value="${m.assist1||''}"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>Arbitre Ass. 2</label><input type="text" id="er_assist2" value="${m.assist2||''}"></div>
+      <div class="form-group"><label>Terrain</label><input type="text" id="er_field" value="${m.field||''}"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>Chronométreur</label><input type="text" id="er_timer" value="${m.timer||''}"></div>
+      <div class="form-group"><label>Marqueur</label><input type="text" id="er_secretary" value="${m.secretary||''}"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>Date & Heure</label><input type="datetime-local" id="er_date" value="${m.date||''}"></div>
+      <div class="form-group"><label>Match joué ?</label>
+        <select id="er_played"><option value="0" ${!m.played?'selected':''}>Non — Match à venir</option><option value="1" ${m.played?'selected':''}>Oui — Résultat saisi</option></select>
+      </div>
+    </div>
+    <div class="score-inputs" id="er_scoreRow" style="${m.played?'':'opacity:.4'}">
+      <div class="form-group" style="margin:0;text-align:center">
+        <label>${m.teamA}</label>
+        <input type="number" id="er_scoreA" value="${m.scoreA||0}" min="0" style="width:70px;text-align:center;font-size:24px;font-family:Oswald,sans-serif" onchange="syncScoreWithEvents()">
+      </div>
+      <span style="font-family:'Oswald',sans-serif;font-size:28px;color:var(--text-muted);margin-top:18px">—</span>
+      <div class="form-group" style="margin:0;text-align:center">
+        <label>${m.teamB}</label>
+        <input type="number" id="er_scoreB" value="${m.scoreB||0}" min="0" style="width:70px;text-align:center;font-size:24px;font-family:Oswald,sans-serif" onchange="syncScoreWithEvents()">
+      </div>
+    </div>
+    <div class="events-builder">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-family:'Oswald',sans-serif;font-size:14px;color:var(--text-dim)">ÉVÉNEMENTS DU MATCH</div>
+        <button class="btn btn-secondary btn-sm" onclick="addEvent()">➕ Ajouter</button>
+      </div>
+      <div id="eventsContainer" class="scroll-list">${eventsHtml}</div>
+    </div>`;
+  document.getElementById('er_played').addEventListener('change',function(){
+    document.getElementById('er_scoreRow').style.opacity=this.value==='1'?'1':'.4';
+  });
+  openModal('editMatchModal');
+}
+let _editEvents = [];
+function openModal(id){
+  const m = state.matches.find(x=>x.id===currentMatchEdit);
+  if(m) _editEvents = JSON.parse(JSON.stringify(m.events||[]));
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function updateEvent(i,field,val){
+  if(!_editEvents[i]) return;
+  _editEvents[i][field]=val;
+}
+function updateEventPlayerName(i,pid){
+  if(pid==='__manual__') return;
+  const p = state.players.find(x=>x.id===pid);
+  if(p){
+    _editEvents[i].player=p.name;
+    const inp = document.getElementById('ev-name-'+i);
+    if(inp) inp.value=p.name;
+  }
+}
+function removeEvent(i){_editEvents.splice(i,1);refreshEventsUI()}
+function addEvent(){
+  const m = state.matches.find(x=>x.id===currentMatchEdit);
+  _editEvents.push({type:'goal',player:'',playerId:'',team:'A',minute:''});
+  refreshEventsUI();
+}
+function refreshEventsUI(){
+  const m = state.matches.find(x=>x.id===currentMatchEdit);
+  if(!m) return;
+  const classesA = state.players.filter(p=>p.cls===m.teamA&&p.level===m.level);
+  const classesB = state.players.filter(p=>p.cls===m.teamB&&p.level===m.level);
+  document.getElementById('eventsContainer').innerHTML = _editEvents.map((e,i)=>`
+    <div class="event-line">
+      <select onchange="updateEvent(${i},'type',this.value)" style="max-width:130px">
+        <option value="goal" ${e.type==='goal'?'selected':''}>⚽ But</option>
+        <option value="yellow" ${e.type==='yellow'?'selected':''}>🟨 Jaune</option>
+        <option value="red" ${e.type==='red'?'selected':''}>🟥 Rouge</option>
+      </select>
+      <select onchange="updateEvent(${i},'playerId',this.value);updateEventPlayerName(${i},this.value)" style="flex:2;min-width:140px">
+        <option value="">— Joueur —</option>
+        ${[...classesA,...classesB].map(p=>`<option value="${p.id}" ${e.playerId===p.id?'selected':''}>${p.name} (${p.cls})</option>`).join('')}
+        <option value="__manual__" ${e.playerId==='__manual__'?'selected':''}>✏️ Saisie manuelle</option>
+      </select>
+      <input type="text" value="${e.player||''}" placeholder="Nom" style="flex:1;min-width:90px" oninput="updateEvent(${i},'player',this.value)" id="ev-name-${i}">
+      <select onchange="updateEvent(${i},'team',this.value)">
+        <option value="A" ${e.team==='A'?'selected':''}>${m.teamA}</option>
+        <option value="B" ${e.team==='B'?'selected':''}>${m.teamB}</option>
+      </select>
+      <input type="number" value="${e.minute||''}" placeholder="Min" style="width:60px;min-width:60px" oninput="updateEvent(${i},'minute',this.value)">
+      <button class="btn btn-danger btn-sm" onclick="removeEvent(${i})">✕</button>
+    </div>`).join('');
+}
+function syncScoreWithEvents(){
+  const goals = _editEvents.filter(e=>e.type==='goal');
+  const sA = goals.filter(e=>e.team==='A').length;
+  const sB = goals.filter(e=>e.team==='B').length;
+  document.getElementById('er_scoreA').value = sA;
+  document.getElementById('er_scoreB').value = sB;
+}
+function saveMatchResult(){
+  const m = state.matches.find(x=>x.id===currentMatchEdit);
+  if(!m) return;
+  m.played = document.getElementById('er_played').value==='1';
+  m.scoreA = parseInt(document.getElementById('er_scoreA').value)||0;
+  m.scoreB = parseInt(document.getElementById('er_scoreB').value)||0;
+  m.referee = document.getElementById('er_referee').value;
+  m.assist1 = document.getElementById('er_assist1').value;
+  m.assist2 = document.getElementById('er_assist2').value;
+  m.field = document.getElementById('er_field').value;
+  m.timer = document.getElementById('er_timer').value;
+  m.secretary = document.getElementById('er_secretary').value;
+  m.date = document.getElementById('er_date').value;
+  m.events = JSON.parse(JSON.stringify(_editEvents));
+  save(); closeModal('editMatchModal'); renderMatches();
+}
+
+// ===================== STANDINGS =====================
+function renderStandings(){
+  if(!state.groups.length){
+    document.getElementById('groupsStandings').innerHTML='<div class="alert alert-warning">Aucun groupe créé. Allez dans Admin → Gérer les Groupes.</div>';
+    return;
+  }
+  document.getElementById('groupsStandings').innerHTML = state.groups.map(g=>{
+    const classes = [...new Set(state.matches.filter(m=>m.level==='3AC'&&m.group===g.name).flatMap(m=>[m.teamA,m.teamB]))].filter(Boolean);
+    const teams = classes.map(cls=>{
+      const matches = state.matches.filter(m=>m.played&&m.level==='3AC'&&m.group===g.name&&(m.teamA===cls||m.teamB===cls));
+      let p=0,w=0,d=0,l=0,gf=0,ga=0;
+      matches.forEach(m=>{
+        const isA=m.teamA===cls;
+        const sc=isA?m.scoreA:m.scoreB, sc2=isA?m.scoreB:m.scoreA;
+        gf+=sc; ga+=sc2;
+        if(sc>sc2){w++;p+=3}else if(sc===sc2){d++;p+=1}else{l++}
+      });
+      return {cls,j:matches.length,w,d,l,gf,ga,gd:gf-ga,p};
+    }).sort((a,b)=>b.p-a.p||b.gd-a.gd||b.gf-a.gf);
+    return `<div class="card" style="margin-bottom:16px">
+      <div style="font-family:'Oswald',sans-serif;font-size:16px;color:var(--3ac);margin-bottom:12px">📋 ${g.name}</div>
+      ${teams.length?`<table class="tbl">
+        <thead><tr><th>Cl</th><th>Équipe</th><th>J</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>Diff</th><th>Pts</th></tr></thead>
+        <tbody>${teams.map((t,i)=>`<tr>
+          <td><span class="tbl rank ${i===0?'r1':i===1?'r2':i===2?'r3':''}">${i+1}</span></td>
+          <td><strong>${t.cls}</strong></td>
+          <td>${t.j}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td>
+          <td style="color:${t.gd>0?'var(--green)':t.gd<0?'var(--red)':'var(--text-muted)'}">${t.gd>0?'+':''}${t.gd}</td>
+          <td><span class="pts">${t.p}</span></td>
+        </tr>`).join('')}</tbody>
+      </table>`:`<div class="empty-state" style="padding:16px"><p>Aucun match joué dans ce groupe</p></div>`}
+    </div>`;
+  }).join('');
+}
+
+// ===================== SCORERS =====================
+function getTopScorers(level){
+  const map = {};
+  state.matches.filter(m=>m.played&&(level==='all'||m.level===level)).forEach(m=>{
+    (m.events||[]).filter(e=>e.type==='goal').forEach(e=>{
+      const key = e.playerId||e.player;
+      if(!key) return;
+      if(!map[key]) {
+        const p = state.players.find(x=>x.id===e.playerId);
+        map[key] = {name:e.player||(p&&p.name)||'?', cls:p?p.cls:'?', level:p?p.level:m.level, goals:0};
+      }
+      map[key].goals++;
+    });
+  });
+  return Object.values(map).sort((a,b)=>b.goals-a.goals);
+}
+function showScorerTab(tab){
+  activeScorerTab=tab;
+  document.querySelectorAll('#section-scorers .inner-tab').forEach(b=>{
+    b.classList.toggle('active',b.getAttribute('onclick').includes("'"+tab+"'"));
+  });
+  renderScorers();
+}
+function renderScorers(){
+  const scorers = getTopScorers(activeScorerTab);
+  const container = document.getElementById('scorersList');
+  if(!scorers.length){container.innerHTML=emptyState('⚽','Aucun but enregistré');return}
+  container.innerHTML = `<div class="card">${scorers.map((s,i)=>`
+    <div class="scorer-row">
+      <div class="scorer-rank ${i===0?'r1':i===1?'r2':i===2?'r3':''}" style="color:${i===0?'var(--gold)':i===1?'#b0bec5':i===2?'#a0765a':'var(--text-muted)'}">${i+1}</div>
+      <div style="flex:1">
+        <div class="scorer-name">${s.name}</div>
+        <div class="scorer-class">${s.cls} — <span class="lvl-badge lvl-${s.level.toLowerCase()}">${s.level}</span></div>
+      </div>
+      <div class="scorer-goals">⚽ ${s.goals}</div>
+    </div>`).join('')}</div>`;
+}
+
+// ===================== BRACKET =====================
+function showBracketTab(tab){
+  activeBracketTab=tab;
+  document.querySelectorAll('#section-bracket .inner-tab').forEach(b=>{
+    b.classList.toggle('active',b.getAttribute('onclick').includes("'"+tab+"'"));
+  });
+  renderBracket();
+}
+function renderBracket(){
+  const level = activeBracketTab;
+  const phases = ['1/4 de Finale','Demi-Finale','Match pour 3ème Place','Finale'];
+  const matches = state.matches.filter(m=>m.level===level&&m.phase!=='Phase de Groupes');
+  const container = document.getElementById('bracketView');
+  if(!matches.length){container.innerHTML=emptyState('🏅','Aucun match éliminatoire'); return}
+  container.innerHTML = phases.map(ph=>{
+    const pm = matches.filter(m=>m.phase===ph);
+    if(!pm.length) return '';
+    return `<div class="bracket-round">
+      <div class="bracket-round-title">── ${ph} ──</div>
+      ${pm.map(m=>{
+        const aWins=m.played&&m.scoreA>m.scoreB;
+        const bWins=m.played&&m.scoreB>m.scoreA;
+        return `<div class="bracket-match">
+          <div class="bracket-team ${aWins?'winner':''}">
+            <div class="bracket-team-name">${m.teamA}</div>
+            <div class="bracket-score">${m.played?m.scoreA:'—'}</div>
+          </div>
+          <div class="bracket-team ${bWins?'winner':''}">
+            <div class="bracket-team-name">${m.teamB}</div>
+            <div class="bracket-score">${m.played?m.scoreB:'—'}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+}
+
+// ===================== DISCIPLINE =====================
+function renderDiscipline(){
+  const yellows=[], reds=[];
+  state.matches.filter(m=>m.played).forEach(m=>{
+    (m.events||[]).forEach(e=>{
+      if(e.type==='yellow') yellows.push({...e, teamName:e.team==='A'?m.teamA:m.teamB, matchId:m.id});
+      if(e.type==='red') reds.push({...e, teamName:e.team==='A'?m.teamA:m.teamB, matchId:m.id});
+    });
+  });
+  document.getElementById('discStats').innerHTML=`
+    <div class="stat-card"><div class="stat-num" style="color:var(--yellow-card)">${yellows.length}</div><div class="stat-label">Cartons Jaunes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--red-card)">${reds.length}</div><div class="stat-label">Cartons Rouges</div></div>
+  `;
+  const mapY={}, mapR={};
+  yellows.forEach(e=>{const k=e.player;if(!mapY[k])mapY[k]={name:e.player,team:e.teamName,cnt:0};mapY[k].cnt++});
+  reds.forEach(e=>{const k=e.player;if(!mapR[k])mapR[k]={name:e.player,team:e.teamName,cnt:0};mapR[k].cnt++});
+  const listY = Object.values(mapY).sort((a,b)=>b.cnt-a.cnt);
+  const listR = Object.values(mapR).sort((a,b)=>b.cnt-a.cnt);
+  document.getElementById('yellowCardsList').innerHTML = listY.length?`<div class="card">${listY.map(x=>`
+    <div class="scorer-row"><div style="font-size:20px">🟨</div>
+    <div style="flex:1"><div class="scorer-name">${x.name}</div><div class="scorer-class">${x.team}</div></div>
+    <div style="font-family:'Oswald',sans-serif;font-size:20px;color:var(--yellow-card)">${x.cnt}</div></div>`).join('')}</div>`:emptyState('🟨','Aucun carton jaune');
+  document.getElementById('redCardsList').innerHTML = listR.length?`<div class="card">${listR.map(x=>`
+    <div class="scorer-row"><div style="font-size:20px">🟥</div>
+    <div style="flex:1"><div class="scorer-name">${x.name}</div><div class="scorer-class">${x.team}</div></div>
+    <div style="font-family:'Oswald',sans-serif;font-size:20px;color:var(--red-card)">${x.cnt}</div></div>`).join('')}</div>`:emptyState('🟥','Aucun carton rouge');
+}
+
+// ===================== ADMIN =====================
+function renderAdmin(){
+  document.getElementById('cfg_title').value=state.config.title||'';
+  document.getElementById('cfg_school').value=state.config.school||'';
+  document.getElementById('cfg_year').value=state.config.year||'';
+  const gm = document.getElementById('groupsManager');
+  gm.innerHTML = state.groups.length ? state.groups.map(g=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="flex:1;font-weight:600">${g.name}</span>
+      <span style="font-size:12px;color:var(--text-muted)">${state.matches.filter(m=>m.group===g.name).length} matchs</span>
+      <button class="btn btn-danger btn-sm" onclick="deleteGroup('${g.id}')">🗑️</button>
+    </div>`).join('') : '<p style="color:var(--text-muted);font-size:14px;margin-bottom:10px">Aucun groupe créé</p>';
+}
+function saveConfig(){
+  state.config.title=document.getElementById('cfg_title').value;
+  state.config.school=document.getElementById('cfg_school').value;
+  state.config.year=document.getElementById('cfg_year').value;
+  save(); alert('Configuration sauvegardée !');
+}
+function openAddGroupModal(){openModal('addGroupModal')}
+function addGroup(){
+  const name = document.getElementById('newGroupName').value.trim();
+  if(!name){alert('Entrez un nom de groupe');return}
+  state.groups.push({id:uid(),name});
+  save(); closeModal('addGroupModal'); renderAdmin();
+  document.getElementById('newGroupName').value='';
+}
+function deleteGroup(id){
+  showConfirm('Supprimer le groupe','Les matchs de ce groupe ne seront pas supprimés.',()=>{
+    state.groups=state.groups.filter(g=>g.id!==id);
+    save(); renderAdmin();
+  });
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='tournoi-data.json';a.click();
+}
+function importData(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{state=JSON.parse(ev.target.result);save();renderAdmin();alert('Données importées !');}catch{alert('Fichier invalide')}};
+  r.readAsText(file);
+}
+function confirmReset(){
+  showConfirm('Réinitialiser toutes les données','ATTENTION : toutes les données seront perdues définitivement.',()=>{
+    state={players:[],matches:[],groups:[],config:state.config};
+    save();alert('Données réinitialisées.');
+  });
+}
+
+// ===================== CONFIRM =====================
+function showConfirm(title,msg,cb){
+  document.getElementById('confirmTitle').textContent=title;
+  document.getElementById('confirmMsg').textContent=msg;
+  document.getElementById('confirmOkBtn').onclick=()=>{cb();closeConfirm()};
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+function closeConfirm(){document.getElementById('confirmOverlay').classList.remove('open')}
+
+// ===================== UTILS =====================
+function uid(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
+
+// ===================== INIT =====================
+renderHome();
+</script>
+</body>
+</html>
